@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6f2">
+  <meta name="description" content="Voice-first receiving exception workflow prototype for warehouses.">
+  <title>DockResolve | Receiving exceptions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#overview" aria-label="DockResolve home">
+        <span class="brand-mark">D</span><span class="brand-word">dock<span>resolve</span></span>
+      </a>
+      <div class="rail-caption">WORKSPACE</div>
+      <nav class="nav" aria-label="Workspace">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-view="receive"><span class="nav-icon">⌁</span> Receive goods</button>
+        <button class="nav-item" data-view="cases"><span class="nav-icon">▤</span> Exception cases <span class="nav-count" id="navPending">0</span></button>
+      </nav>
+      <div class="rail-spacer"></div>
+      <div class="site-card">
+        <div class="site-dot"></div>
+        <div><div class="site-label">CURRENT SITE</div><strong id="siteLabel">BLR · Receiving</strong></div>
+        <span class="site-chevron">⌄</span>
+      </div>
+      <div class="rail-user"><div class="avatar">AR</div><div><strong>Anaj Rajeev</strong><span>Receiving operator</span></div><button class="more-button" aria-label="User menu">···</button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb"><span>Warehouse</span><span class="crumb-slash">/</span><strong id="crumbTitle">Overview</strong></div>
+        <div class="top-actions"><span class="source-pill" id="sourcePill"><i></i> Sample environment</span><button class="help-button" id="helpButton" aria-label="About this prototype">?</button></div>
+      </header>
+
+      <section class="view active" id="overviewView">
+        <div class="page-heading">
+          <div><div class="eyebrow"><span class="eyebrow-dot"></span> RECEIVING OPERATIONS <span class="eyebrow-line"></span> <span id="todayLabel"></span></div>
+            <h1>Good morning, Anaj<span class="title-period">.</span></h1><p class="subheading">Your inbound dock, at a glance.</p>
+          </div>
+          <button class="button button-primary" id="startReceipt"><span class="button-plus">＋</span> New receipt</button>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>Cases filed</span><span class="metric-symbol blue">↗</span></div><div class="metric-value" id="metricFiled">0</div><div class="metric-foot">All time <span class="metric-note">across this workspace</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Awaiting review</span><span class="metric-symbol amber">◷</span></div><div class="metric-value" id="metricPending">0</div><div class="metric-foot">Open queue <span class="metric-note">for supervisors</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Receipts with exceptions</span><span class="metric-symbol green">⌑</span></div><div class="metric-value" id="metricReceipts">0</div><div class="metric-foot">Distinct purchase orders</div></article>
+          <article class="metric-card metric-economics"><div class="metric-top"><span>Cost per filed receipt</span><span class="metric-symbol violet">₹</span></div><div class="metric-value metric-empty" id="metricCost">—</div><div class="metric-foot">Connect billing data to calculate</div></article>
+        </div>
+
+        <section class="panel activity-panel">
+          <div class="panel-head"><div><h2>Recent exception cases</h2><p>Short shipments and overages captured at the dock.</p></div><button class="text-button" data-go="cases">View all <span>→</span></button></div>
+          <div class="table-wrap"><table><thead><tr><th>CASE</th><th>PURCHASE ORDER</th><th>SITE</th><th>RECEIVED BY</th><th>STATUS</th><th>CREATED</th><th></th></tr></thead><tbody id="recentCases"></tbody></table></div>
+          <div class="empty-state hidden" id="emptyCases"><div class="empty-icon">⌑</div><strong>No exception cases yet</strong><span>Start a receipt when a delivery arrives.</span><button class="button button-secondary" id="emptyStart">Start a receipt</button></div>
+        </section>
+        <footer class="footer-line"><span>DockResolve <span class="footer-sep">·</span> Receiving workflow</span><span>Values appear after a receipt is filed.</span></footer>
+      </section>
+
+      <section class="view" id="receiveView">
+        <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> INBOUND WORKFLOW</div><h1>Receive a delivery<span class="title-period">.</span></h1><p class="subheading">Record the quantities that arrived and prepare an exception for review.</p></div><button class="button button-secondary" data-go="overview">← Overview</button></div>
+        <div class="stepper"><div class="step active" data-step="1"><span>1</span><div><strong>Find order</strong><small>Purchase order</small></div></div><div class="step-line"></div><div class="step" data-step="2"><span>2</span><div><strong>Count items</strong><small>Compare quantities</small></div></div><div class="step-line"></div><div class="step" data-step="3"><span>3</span><div><strong>Confirm case</strong><small>Review before filing</small></div></div></div>
+        <div class="receive-layout"><div class="receive-main">
+          <section class="panel workflow-panel" id="orderPanel"><div class="section-label">PURCHASE ORDER</div><h2>Which delivery arrived?</h2><p class="panel-copy">Enter a purchase order number to load its lines from the current data source.</p><div class="order-search"><div class="input-wrap"><span class="input-icon">⌕</span><input id="orderInput" placeholder="Try PO-4712" autocomplete="off"><button id="searchOrder" class="search-icon" aria-label="Find order">↵</button></div><button id="loadOrder" class="button button-primary">Find order</button></div><div class="recent-order-list" id="sampleOrders"><span class="small-label">AVAILABLE IN SAMPLE ENVIRONMENT</span></div><div class="notice notice-error hidden" id="orderError"></div></section>
+          <section class="panel workflow-panel hidden" id="countPanel"><div class="workflow-title-row"><div><div class="section-label">ARRIVAL COUNT</div><h2>What arrived?</h2><p class="panel-copy">Enter counts for every line. You can report more than one discrepancy.</p></div><button class="button button-light" id="backToOrder">Change order</button></div><div class="order-summary" id="orderSummary"></div><div class="voice-box"><button id="voiceButton" class="voice-button" aria-label="Start voice capture"><span class="mic">●</span></button><div><strong id="voiceTitle">Talk through the delivery</strong><span id="voiceHint">Say the order number, item code and received quantity.</span></div><span class="live-badge" id="liveBadge">VOICE</span></div><div class="transcript-line hidden" id="transcriptLine"><span>HEARD</span><p id="transcriptText"></p><button id="clearTranscript" aria-label="Clear transcript">×</button></div><div class="count-table"><div class="count-head"><span>ITEM / SKU</span><span>EXPECTED</span><span>RECEIVED</span><span>VARIANCE</span></div><div id="countRows"></div></div><label class="field-label" for="receiptNote">Note for the supervisor <span>OPTIONAL</span></label><textarea id="receiptNote" rows="3" placeholder="Describe damaged packaging, missing labels, or another detail..."></textarea><div class="panel-actions"><button class="button button-secondary" id="cancelCount">Cancel</button><button class="button button-primary" id="reviewReceipt">Review exception <span>→</span></button></div><div class="notice notice-error hidden" id="countError"></div></section>
+          <section class="panel workflow-panel hidden" id="confirmPanel"><div class="section-label">CHECK BEFORE FILING</div><h2>Review this exception</h2><p class="panel-copy">A case will be sent to the supervisor queue. Inventory will not be adjusted.</p><div id="draftSummary"></div><label class="confirm-check"><input type="checkbox" id="confirmCheck"><span><strong>I checked the order line and received quantities.</strong><small>DockResolve will file this confirmed draft once.</small></span></label><div class="panel-actions"><button class="button button-secondary" id="editDraft">Edit counts</button><button class="button button-primary" id="fileCase" disabled>Confirm &amp; file case <span>→</span></button></div><div class="notice notice-error hidden" id="fileError"></div></section>
+          <section class="panel success-panel hidden" id="successPanel"><div class="success-check">✓</div><div class="section-label">CASE FILED</div><h2 id="successTitle">Exception sent for review.</h2><p class="panel-copy">The supervisor can review the discrepancy and note.</p><div class="case-receipt" id="successReceipt"></div><div class="panel-actions"><button class="button button-secondary" data-go="cases">View cases</button><button class="button button-primary" id="newReceipt">Receive another delivery</button></div></section>
+        </div><aside class="workflow-aside"><div class="aside-art"><div class="art-sun"></div><div class="art-shelf"><span></span><span></span><span></span></div><div class="art-box art-box-one"></div><div class="art-box art-box-two"></div><div class="art-person"><i></i><b></b></div></div><div class="aside-note"><div class="aside-note-icon">✳</div><h3>Clear counts make better cases.</h3><p>Check each item and unit before filing. The supervisor receives every line with its expected and received quantity.</p><div class="aside-metric"><span>YOUR SAVED TIME</span><strong id="asideSavedTime">Measuring as you go</strong></div></div><div class="data-source-card"><span class="data-status-dot"></span><div><strong id="dataSourceTitle">Sample purchase orders</strong><span id="dataSourceText">Demonstration data, stored locally.</span></div></div></aside></div>
+      </section>
+
+      <section class="view" id="casesView"><div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> SUPERVISOR QUEUE</div><h1>Exception cases<span class="title-period">.</span></h1><p class="subheading">Review receipt differences with the full line level detail.</p></div><button class="button button-primary" data-go="receive"><span class="button-plus">＋</span> New receipt</button></div><section class="panel activity-panel cases-full"><div class="panel-head"><div><h2>All cases</h2><p id="caseTableSubtitle">0 cases across the site.</p></div><div class="filter-tabs"><button class="filter-tab active" data-filter="all">All</button><button class="filter-tab" data-filter="awaiting_review">Needs review</button><button class="filter-tab" data-filter="reviewed">Reviewed</button></div></div><div class="table-wrap"><table><thead><tr><th>CASE</th><th>PURCHASE ORDER</th><th>SITE</th><th>RECEIVED BY</th><th>STATUS</th><th>CREATED</th><th></th></tr></thead><tbody id="allCases"></tbody></table></div><div class="empty-state hidden" id="emptyAll"><div class="empty-icon">▤</div><strong>Queue is clear</strong><span>New receipt exceptions will show up here.</span></div></section></section>
+      <footer class="app-footer"><span>DockResolve prototype</span><button id="aboutFooter">Data source &amp; limits</button></footer>
+    </main>
+  </div>
+  <dialog id="detailDialog" class="detail-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><div id="detailContent"></div></dialog>
+  <dialog id="aboutDialog" class="detail-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><div class="dialog-about"><div class="section-label">ABOUT THIS PROTOTYPE</div><h2>Sample data is active.</h2><p>DockResolve currently uses fictional purchase orders. Browser speech support depends on your browser. Counts are always editable before filing.</p><p>Cases are written once and kept in a local SQLite database. Supervisor review changes the case status only. This prototype does not write inventory adjustments to another system.</p><button class="button button-secondary" id="settingsClose">Got it</button></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

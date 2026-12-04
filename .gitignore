@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+dockresolve.db
+dockresolve.db-shm
+dockresolve.db-wal
+dockresolve-backup-*.db
+.env
