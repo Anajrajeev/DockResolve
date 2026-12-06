@@ -91,7 +91,7 @@
     $("countError").classList.add("hidden");
     try {
       const received = collectReceived();
-      const { draft } = await post("/api/drafts", { orderId: state.order.id, received, receiver: "Anaj Rajeev", note: $("receiptNote").value });
+      const { draft } = await post("/api/drafts", { orderId: state.order.id, received, receiver: "User", note: $("receiptNote").value });
       state.draft = draft; state.key = crypto.randomUUID().replaceAll("-", ""); renderDraft(); showPanel("confirmPanel"); setStep(3); $("confirmCheck").checked = false; $("fileCase").disabled = true;
     } catch (e) { $("countError").textContent = e.message; $("countError").classList.remove("hidden"); }
   }
@@ -102,7 +102,7 @@
   async function fileCase() {
     $("fileError").classList.add("hidden"); $("fileCase").disabled = true;
     try {
-      const { case: c, replayed } = await post("/api/drafts/confirm", { draftId: state.draft.id, idempotencyKey: state.key, actor: "Anaj Rajeev" });
+      const { case: c, replayed } = await post("/api/drafts/confirm", { draftId: state.draft.id, idempotencyKey: state.key, actor: "User" });
       $("successTitle").textContent = replayed ? "This case was already filed." : "Exception sent for review.";
       $("successReceipt").innerHTML = `<div class="receipt-head"><span>${esc(c.id)}</span><span>${esc(c.order_id)}</span></div>${c.items.map(i => `<div class="receipt-item"><span>${esc(i.sku)}</span><span>${i.expected} expected · ${i.received} received · ${i.variance > 0 ? "−" : "+"}${Math.abs(i.variance)} ${esc(i.unit)}</span></div>`).join("")}<div class="receipt-item"><span>Status</span><strong>${esc(statusText(c.status))}</strong></div>`;
       showPanel("successPanel"); await refreshDashboard(); speak(`Case ${c.id} filed for supervisor review.`);
@@ -150,7 +150,7 @@
     const shortcut = event.target.closest("[data-order]"); if (shortcut) { $("orderInput").value = shortcut.dataset.order; fetchOrder(shortcut.dataset.order); return; }
     const caseButton = event.target.closest("[data-case]"); if (caseButton) { showCase(caseButton.dataset.case); return; }
     const review = event.target.closest("[data-review]"); if (review) {
-      try { await post("/api/cases/review", { caseId: review.dataset.id, decision: review.dataset.review, actor: "Anaj Rajeev" }); $("detailDialog").close(); notify(review.dataset.review === "reviewed" ? "Case marked as reviewed." : "Case rejected."); await refreshDashboard(); } catch (e) { notify(e.message); } return;
+      try { await post("/api/cases/review", { caseId: review.dataset.id, decision: review.dataset.review, actor: "User" }); $("detailDialog").close(); notify(review.dataset.review === "reviewed" ? "Case marked as reviewed." : "Case rejected."); await refreshDashboard(); } catch (e) { notify(e.message); } return;
     }
     const filter = event.target.closest("[data-filter]"); if (filter) { state.filter = filter.dataset.filter; document.querySelectorAll(".filter-tab").forEach(x => x.classList.toggle("active", x === filter)); renderAllCases(); }
   });

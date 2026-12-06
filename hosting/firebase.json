@@ -1,0 +1,9 @@
+{
+  "hosting": {
+    "site": "dockresolve",
+    "public": "public",
+    "rewrites": [
+      { "source": "**", "run": { "serviceId": "docker-web", "region": "asia-south1" } }
+    ]
+  }
+}

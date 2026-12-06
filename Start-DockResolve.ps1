@@ -1,6 +1,9 @@
+//Explicitly binds local startup to localhost
+
 $ErrorActionPreference = "Stop"
 $projectDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location -LiteralPath $projectDir
+$env:HOST = "127.0.0.1"
 $envPath = Join-Path $projectDir ".env"
 if (Test-Path -LiteralPath $envPath) {
     Get-Content -LiteralPath $envPath | ForEach-Object {

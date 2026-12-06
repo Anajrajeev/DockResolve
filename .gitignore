@@ -5,3 +5,4 @@ dockresolve.db-shm
 dockresolve.db-wal
 dockresolve-backup-*.db
 .env
+.firebase/

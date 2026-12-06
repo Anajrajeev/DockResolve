@@ -31,7 +31,19 @@ The current app uses fictional orders embedded in the prototype. It does not con
 - The receiver action never changes inventory. A supervisor can mark a case reviewed or rejected.
 - Every draft, filed case, and review decision writes an audit event.
 
-The local server binds to `127.0.0.1`. It is a development prototype with no user authentication or multi-user access control. The browser voice button uses available Web Speech recognition and reports when the browser lacks that feature. It does not represent verified Hindi, Hinglish, noisy warehouse, numeric accuracy, or latency performance. The Google Cloud architecture is a planned next step; Gemini processing and cloud speech transcription are not connected yet.
+The local start script binds to `127.0.0.1`. The server defaults to `0.0.0.0` for Cloud Run and uses the `PORT` environment variable provided by the platform. It is a development prototype with no user authentication or multi-user access control. The browser voice button uses available Web Speech recognition and reports when the browser lacks that feature. It does not represent verified Hindi, Hinglish, noisy warehouse, numeric accuracy, or latency performance. The Google Cloud architecture is a planned next step; Gemini processing and cloud speech transcription are not connected yet.
+
+## Deploy the prototype to Cloud Run
+
+From the repository root, deploy with the Google Cloud CLI:
+
+```powershell
+gcloud run deploy dockresolve --source . --region asia-south1
+```
+
+The root `Procfile` explicitly starts `server.py`; this is required because the Python buildpack does not infer the entrypoint from that filename. The server listens on `0.0.0.0` and honors Cloud Run's `PORT`.
+
+This deployment is only suitable for a private/demo prototype: the app has no authentication, and its SQLite database is stored on the container's ephemeral, instance-local filesystem. Data is not durable or shared across Cloud Run instances. Do not make it public or use it for production records; use the planned authenticated service and persistent Firestore design first.
 
 ## Measure per receipt economics
 
