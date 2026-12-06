@@ -41,7 +41,12 @@
       <section class="view active" id="overviewView">
         <div class="page-heading">
           <div><div class="eyebrow"><span class="eyebrow-dot"></span> RECEIVING OPERATIONS <span class="eyebrow-line"></span> <span id="todayLabel"></span></div>
-            <h1>Good morning, User<span class="title-period">.</span></h1><p class="subheading">Your inbound dock, at a glance.</p>
+            <h1><span id="greeting">Hello</span>, User<span class="title-period">.</span></h1>
+<script>
+  const h = new Date().getHours();
+  document.getElementById("greeting").textContent = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+</script>
+<p class="subheading">Your inbound dock, at a glance.</p>
           </div>
           <button class="button button-primary" id="startReceipt"><span class="button-plus">＋</span> New receipt</button>
         </div>
